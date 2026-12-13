@@ -48,7 +48,7 @@ Requer Node ≥ 18. Zero dependências.
 
 ```bash
 npm start          # http://localhost:3000
-npm test           # 8 testes (busca, ficha, regras, agente, exportação, privacidade)
+npm test           # 14 testes (busca, ficha, regras, agente, exportação, privacidade, linguagem simples)
 npm run ingerir -- --uf=ac --limite=500 --saida=data/recorte-ac.json
 ```
 
@@ -84,6 +84,32 @@ Indicativos de triagem — **não são julgamento de regularidade ambiental**:
 4. Área a recompor declarada maior que zero.
 5. Campos essenciais ausentes ("não consta").
 6. Situação pendente, suspensa ou cancelada, traduzida.
+
+## Decisões de usabilidade (para quem nunca viu o CAR)
+
+Revisão de 13/12/2026 a partir de crítica do próprio autor: a primeira versão
+ainda falava "tecniquês". O que mudou:
+
+- **Nome de gente primeiro, termo técnico depois:** "Área de preservação das
+  margens (Área de Preservação Permanente — APP)", sempre com explicação em
+  português claro. Teste automatizado garante que nenhuma sigla aparece sem
+  explicação e que jargão (WFS, GeoJSON, hash, dataset, recorte, triagem)
+  não volta para a tela principal.
+- **Ficha como conversa:** "Este imóvel tem 42,5 hectares (cerca de 60 campos
+  de futebol). Desse total, … são de preservação declarada."
+- **Semáforo explicado:** situação do cadastro com cor + frase humana
+  ("aguardando análise — isso é comum e não é punição").
+- **Barra visual de proporção** das áreas com legenda em linguagem simples
+  (e aviso quando as partes somam mais que o todo por sobreposição).
+- **Fluxo guiado em 3 passos**, o que a ferramenta faz/não faz, exemplos
+  clicáveis, busca tolerante a formatação do código e mensagens de erro
+  humanas com próximo passo.
+- **Detalhe técnico recolhido:** jornal auditável, exportações e API ficam em
+  áreas "Para técnicos" (`<details>`), sem poluir a leitura do leigo.
+- **Acessibilidade:** fonte base 19px, contraste reforçado, foco visível,
+  `aria-live` nas respostas, `role="img"` com descrição na barra,
+  `prefers-reduced-motion`, alvos de toque grandes e layout de uma coluna
+  no celular. Zero dependências e sem assets pesados: carrega em conexão ruim.
 
 ## Arquitetura
 

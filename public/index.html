@@ -3,56 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CAR Consulta Aberta — consulta simples aos dados públicos do CAR</title>
-<meta name="description" content="Consulta pontual, em linguagem simples e auditável, sobre os dados públicos do Cadastro Ambiental Rural.">
+<title>CAR Consulta Aberta — entenda o cadastro ambiental de um imóvel rural</title>
+<meta name="description" content="Consulta simples e gratuita aos dados públicos do Cadastro Ambiental Rural, explicada em português claro.">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <header>
-  <p class="kicker">Dados públicos do Cadastro Ambiental Rural</p>
+  <p class="kicker">Cadastro Ambiental Rural · dados públicos e gratuitos</p>
   <h1>CAR Consulta Aberta</h1>
-  <p class="sub">Pergunte sobre um imóvel ou um município sem baixar a base inteira.
-  Cada resposta mostra de onde veio. O que não consta, a gente diz que não consta.</p>
-  <p class="banner" id="banner" role="note">Carregando informações da fonte…</p>
+  <p class="sub">Entenda a situação ambiental de um imóvel rural em português claro,
+  sem baixar arquivos enormes e sem precisar ser especialista.
+  O que não consta, a gente diz que não consta — nunca inventamos um número.</p>
+  <p class="banner" id="banner" role="note">Carregando…</p>
+
+  <ol class="passos">
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21"/></svg>
+      <strong>1. Procure o imóvel</strong>
+      <span>Busque pelo código do cadastro ou pelo nome do município.</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
+      <strong>2. Leia a ficha explicada</strong>
+      <span>Quanto deve ficar preservado, quanto já é ocupado e o que precisa recuperar.</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg>
+      <strong>3. Pergunte em português</strong>
+      <span>“Quantos imóveis aguardam análise?” — e veja de onde veio a resposta.</span>
+    </li>
+  </ol>
+
+  <div class="faz-naofaz">
+    <p><strong>O que esta ferramenta faz:</strong> traduz os dados públicos do cadastro
+    ambiental para linguagem simples e mostra sinais que merecem uma conferida.</p>
+    <p><strong>O que ela não faz:</strong> não diz quem é o dono, não julga se um imóvel
+    está regular ou irregular e não substitui o órgão estadual. Quem decide a situação
+    oficial de cada cadastro é o governo do estado.</p>
+  </div>
 </header>
 
 <main>
   <section aria-labelledby="busca-titulo">
-    <h2 id="busca-titulo">1. Buscar imóveis do recorte</h2>
+    <h2 id="busca-titulo">Procurar um imóvel</h2>
     <form id="busca">
-      <label>Código do CAR ou município
-        <input id="q" type="search" placeholder="Ex.: EX-0000001 ou Exemplo" autocomplete="off">
+      <label>Código do cadastro ou nome do município
+        <input id="q" type="search" placeholder="Pode digitar sem traços, ex.: exemplo" autocomplete="off">
       </label>
-      <label>Situação
+      <label>Situação do cadastro
         <select id="status">
           <option value="">Todas</option>
           <option value="AT">Ativo</option>
-          <option value="PE">Pendente</option>
+          <option value="PE">Aguardando análise</option>
           <option value="SU">Suspenso</option>
           <option value="CA">Cancelado</option>
         </select>
       </label>
-      <label>Área mínima (ha)
+      <label>Tamanho mínimo (hectares)
         <input id="minArea" type="number" min="0" step="any" placeholder="0">
+        <small>1 hectare = 10 mil metros quadrados, mais ou menos 1 campo e meio de futebol.</small>
       </label>
-      <button type="submit">Buscar</button>
+      <button type="submit">Procurar</button>
     </form>
+    <p class="exemplos">Sem saber por onde começar?
+      <button type="button" id="ver-exemplo">Ver um exemplo explicado</button>
+      <button type="button" id="ver-todos">Mostrar todos os imóveis de exemplo</button>
+    </p>
     <p id="resumo" aria-live="polite"></p>
-    <div class="exportar">
-      <span>Exportar só este recorte:</span>
-      <a id="expCsv" href="/api/export?format=csv" download>CSV</a>
-      <a id="expGeo" href="/api/export?format=geojson" download>GeoJSON</a>
-    </div>
     <ul id="lista" class="lista"></ul>
+    <details class="tecnico">
+      <summary>Para técnicos: baixar só o resultado desta busca</summary>
+      <p>Exportar apenas os imóveis encontrados acima, para usar em planilha ou sistema de mapas:</p>
+      <p class="exportar">
+        <a id="expCsv" href="/api/export?format=csv" download>Baixar planilha (CSV)</a>
+        <a id="expGeo" href="/api/export?format=geojson" download>Baixar arquivo de mapas (GeoJSON)</a>
+      </p>
+    </details>
   </section>
 
   <section aria-labelledby="ficha-titulo">
-    <h2 id="ficha-titulo">2. Ficha do imóvel em linguagem simples</h2>
-    <div id="ficha"><p>Selecione um imóvel na lista acima para ver a ficha traduzida e os sinais de consistência.</p></div>
+    <h2 id="ficha-titulo">Ficha do imóvel, explicada</h2>
+    <div id="ficha"><p class="vazio">Escolha um imóvel na lista acima — ou toque em
+    “Ver um exemplo explicado” — para ler a ficha em português claro.</p></div>
   </section>
 
   <section aria-labelledby="agente-titulo">
-    <h2 id="agente-titulo">3. Pergunte em português</h2>
+    <h2 id="agente-titulo">Pergunte em português</h2>
     <form id="pergunta-form">
       <label>Sua pergunta
         <input id="pergunta" type="text" placeholder="Ex.: quantos imóveis estão aguardando análise?" autocomplete="off">
@@ -60,41 +96,51 @@
       <button type="submit">Perguntar</button>
     </form>
     <div class="sugestoes">
-      <button type="button" data-p="Quantos imóveis tem o recorte?">Quantos imóveis?</button>
-      <button type="button" data-p="Quantos estão aguardando análise?">Aguardando análise?</button>
-      <button type="button" data-p="Qual a área total do recorte?">Área total?</button>
-      <button type="button" data-p="Este imóvel tem área a recompor?">Área a recompor (imóvel selecionado)</button>
+      <button type="button" data-p="Quantos imóveis há?">Quantos imóveis há?</button>
+      <button type="button" data-p="Quantos estão aguardando análise?">Quantos aguardam análise?</button>
+      <button type="button" data-p="Qual a área total?">Qual o tamanho somado?</button>
+      <button type="button" data-p="Este imóvel tem área a recompor?">O imóvel escolhido precisa recuperar vegetação?</button>
     </div>
     <div id="resposta" aria-live="polite"></div>
   </section>
 
-  <section aria-labelledby="jornal-titulo">
-    <h2 id="jornal-titulo">4. Jornal de consultas (auditável)</h2>
-    <p>Cada pergunta fica registrada aqui com a consulta executada, a fonte e o hash da base.
-    <button type="button" id="exportar-jornal">Exportar jornal (JSON)</button></p>
-    <ol id="jornal" class="jornal"></ol>
-  </section>
-
   <section aria-labelledby="aovivo-titulo">
-    <h2 id="aovivo-titulo">5. Consultar código real no SICAR oficial</h2>
-    <p>Tem um código de CAR de verdade? A consulta abaixo vai direto ao serviço público
-    oficial do SICAR (GeoServer/WFS), em tempo real, sem baixar base nenhuma.</p>
+    <h2 id="aovivo-titulo">Tem um código de verdade?</h2>
+    <p>Se você tem o código real de um cadastro, dá para consultar direto no sistema
+    público oficial do governo, na hora. O código tem este formato:
+    sigla do estado, número da cidade e uma sequência de letras e números,
+    separados por traços.</p>
     <form id="aovivo-form">
-      <label>Código do imóvel (UF-IBGE-HASH)
-        <input id="aovivo-cod" type="text" placeholder="Ex.: SP-3550308-0123456789ABCDEF..." autocomplete="off">
+      <label>Código do cadastro
+        <input id="aovivo-cod" type="text" placeholder="Ex.: SP-3550308-0123456789ABCDEF…" autocomplete="off">
       </label>
-      <button type="submit">Consultar no oficial</button>
+      <button type="submit">Consultar no sistema oficial</button>
     </form>
     <div id="aovivo-resposta" aria-live="polite"></div>
   </section>
+
+  <details class="tecnico" id="jornal-detalhes">
+    <summary>Para técnicos: registro de todas as consultas feitas aqui</summary>
+    <section aria-labelledby="jornal-titulo">
+      <h2 id="jornal-titulo" class="sr-only">Registro de consultas</h2>
+      <p>Cada pergunta fica registrada com a consulta executada, a fonte dos dados e a
+      impressão digital da base (um código que muda se qualquer dado mudar).
+      <button type="button" id="exportar-jornal">Baixar o registro</button></p>
+      <ol id="jornal" class="jornal"></ol>
+    </section>
+  </details>
 </main>
 
 <footer>
-  <p>Projeto de código aberto para o InovaCAR (Desafio 3 — acesso aos dados).
-  Somente dados públicos; nenhum dado pessoal de proprietário é exibido.
-  Sinais de consistência são indicativos de triagem, não julgamento de regularidade ambiental.
-  A situação oficial de cada cadastro é a do órgão estadual no SICAR.</p>
-  <p>API pública para outros sistemas e agentes: <a href="/api/agent">/api/agent</a></p>
+  <p>Projeto de código aberto para o InovaCAR (desafio de acesso aos dados do CAR).
+  Somente dados públicos; nenhum dado pessoal de proprietário é mostrado.
+  Os sinais de atenção são indícios para conferir, não julgamento.
+  A situação oficial de cada cadastro é a do órgão estadual.</p>
+  <details class="tecnico">
+    <summary>Para técnicos: acesso automático aos dados</summary>
+    <p>Outros sistemas e agentes podem consultar esta ferramenta pela
+    <a href="/api/agent">página de capacidades para máquinas</a>.</p>
+  </details>
 </footer>
 <script src="/app.js"></script>
 </body>

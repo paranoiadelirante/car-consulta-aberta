@@ -15,6 +15,22 @@ async function carregarBanner() {
   } catch { $('#banner').textContent = 'Não conseguimos carregar as informações agora. Tente recarregar a página.'; }
 }
 
+async function carregarPainel() {
+  try {
+    const r = await fetch('/api/resumo'); const d = await r.json();
+    const ind = d.indicadores || {};
+    const cartao = (valor, rotulo) => `<li class="indicador"><strong>${esc(valor)}</strong><span>${esc(rotulo)}</span></li>`;
+    $('#painel').innerHTML = `<ul class="indicadores">
+      ${cartao(ind.total_imoveis ?? d.total_imoveis, 'cadastros de exemplo nesta página')}
+      ${cartao(`${ind.aguardando_percentual ?? 0}%`, 'aguardam análise do órgão estadual')}
+      ${cartao(ha(ind.tamanho_tipico_ha), 'é o tamanho do imóvel típico daqui')}
+      ${cartao(ind.pequenos_ate_4_modulos ?? 'não consta', 'são imóveis pequenos (até 4 módulos fiscais)')}
+      ${cartao(ha(ind.area_a_recompor_total_ha), 'precisam recuperar a vegetação, somando todos')}
+    </ul>
+    <p><small>Números calculados na hora a partir dos dados de exemplo desta página. Com dados reais, os mesmos números vêm da fonte oficial.</small></p>`;
+  } catch { $('#painel').innerHTML = '<p>Não conseguimos carregar os números agora.</p>'; }
+}
+
 async function buscar(ev) {
   if (ev) ev.preventDefault();
   const q = $('#q').value.trim(), status = $('#status').value, minArea = $('#minArea').value;
@@ -85,6 +101,7 @@ async function abrirFicha(cod) {
       <p class="semaforo semaforo-${esc(sit.cor)}"><span class="luz" aria-hidden="true"></span>
         <strong>${esc(sit.rotulo)}.</strong> ${esc(sit.explicacao)}</p>
       ${conversa}
+      ${d.comparacao ? `<p class="comparacao">${esc(d.comparacao.texto)}</p>` : ''}
       <h4>Como o imóvel se divide</h4>
       ${barraVisual(d.barra)}
       <h4>Cada área, explicada</h4>
@@ -162,4 +179,4 @@ $('#aovivo-form').addEventListener('submit', async (ev) => {
   } catch { $('#aovivo-resposta').innerHTML = '<p>Não conseguimos falar com o sistema oficial agora. Tente de novo em alguns minutos.</p>'; }
 });
 
-carregarBanner(); buscar(); desenharJornal();
+carregarBanner(); carregarPainel(); buscar(); desenharJornal();

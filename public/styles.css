@@ -94,3 +94,9 @@ footer{color:var(--suave);font-size:.98rem;border-top:3px solid var(--linha);mar
 pre{white-space:pre-wrap;word-break:break-word;background:#efe8d6;padding:12px;border:1px solid #d8d0bd;font-size:.9rem}
 @media (max-width:560px){body{font-size:18px}h1{font-size:2.1rem}button{width:100%}.exemplos button,.sugestoes button{width:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.indicadores { list-style:none; padding:0; margin:1rem 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.75rem; }
+.indicador { background:#fffdf7; border:1px solid #d8cfba; border-radius:4px; padding:.9rem; display:flex; flex-direction:column; gap:.3rem; box-shadow:3px 3px 0 #e7ddc8; }
+.indicador strong { font-family:Georgia,serif; font-size:1.35rem; color:#24351f; }
+.indicador span { font-size:.92rem; color:#4c4638; }
+.comparacao { background:#f3eedd; border-left:4px solid #5a8a4a; padding:.7rem .9rem; }

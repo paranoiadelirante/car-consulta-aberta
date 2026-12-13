@@ -1,0 +1,14 @@
+{
+  "name": "car-consulta-aberta",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Consulta pontual, em linguagem simples e auditável, sobre dados públicos do Cadastro Ambiental Rural (SICAR). MVP InovaCAR Desafio 3.",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "ingerir": "node scripts/ingerir-wfs.mjs"
+  }
+}

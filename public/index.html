@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAR Consulta Aberta — consulta simples aos dados públicos do CAR</title>
+<meta name="description" content="Consulta pontual, em linguagem simples e auditável, sobre os dados públicos do Cadastro Ambiental Rural.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <p class="kicker">Dados públicos do Cadastro Ambiental Rural</p>
+  <h1>CAR Consulta Aberta</h1>
+  <p class="sub">Pergunte sobre um imóvel ou um município sem baixar a base inteira.
+  Cada resposta mostra de onde veio. O que não consta, a gente diz que não consta.</p>
+  <p class="banner" id="banner" role="note">Carregando informações da fonte…</p>
+</header>
+
+<main>
+  <section aria-labelledby="busca-titulo">
+    <h2 id="busca-titulo">1. Buscar imóveis do recorte</h2>
+    <form id="busca">
+      <label>Código do CAR ou município
+        <input id="q" type="search" placeholder="Ex.: EX-0000001 ou Exemplo" autocomplete="off">
+      </label>
+      <label>Situação
+        <select id="status">
+          <option value="">Todas</option>
+          <option value="AT">Ativo</option>
+          <option value="PE">Pendente</option>
+          <option value="SU">Suspenso</option>
+          <option value="CA">Cancelado</option>
+        </select>
+      </label>
+      <label>Área mínima (ha)
+        <input id="minArea" type="number" min="0" step="any" placeholder="0">
+      </label>
+      <button type="submit">Buscar</button>
+    </form>
+    <p id="resumo" aria-live="polite"></p>
+    <div class="exportar">
+      <span>Exportar só este recorte:</span>
+      <a id="expCsv" href="/api/export?format=csv" download>CSV</a>
+      <a id="expGeo" href="/api/export?format=geojson" download>GeoJSON</a>
+    </div>
+    <ul id="lista" class="lista"></ul>
+  </section>
+
+  <section aria-labelledby="ficha-titulo">
+    <h2 id="ficha-titulo">2. Ficha do imóvel em linguagem simples</h2>
+    <div id="ficha"><p>Selecione um imóvel na lista acima para ver a ficha traduzida e os sinais de consistência.</p></div>
+  </section>
+
+  <section aria-labelledby="agente-titulo">
+    <h2 id="agente-titulo">3. Pergunte em português</h2>
+    <form id="pergunta-form">
+      <label>Sua pergunta
+        <input id="pergunta" type="text" placeholder="Ex.: quantos imóveis estão aguardando análise?" autocomplete="off">
+      </label>
+      <button type="submit">Perguntar</button>
+    </form>
+    <div class="sugestoes">
+      <button type="button" data-p="Quantos imóveis tem o recorte?">Quantos imóveis?</button>
+      <button type="button" data-p="Quantos estão aguardando análise?">Aguardando análise?</button>
+      <button type="button" data-p="Qual a área total do recorte?">Área total?</button>
+      <button type="button" data-p="Este imóvel tem área a recompor?">Área a recompor (imóvel selecionado)</button>
+    </div>
+    <div id="resposta" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="jornal-titulo">
+    <h2 id="jornal-titulo">4. Jornal de consultas (auditável)</h2>
+    <p>Cada pergunta fica registrada aqui com a consulta executada, a fonte e o hash da base.
+    <button type="button" id="exportar-jornal">Exportar jornal (JSON)</button></p>
+    <ol id="jornal" class="jornal"></ol>
+  </section>
+
+  <section aria-labelledby="aovivo-titulo">
+    <h2 id="aovivo-titulo">5. Consultar código real no SICAR oficial</h2>
+    <p>Tem um código de CAR de verdade? A consulta abaixo vai direto ao serviço público
+    oficial do SICAR (GeoServer/WFS), em tempo real, sem baixar base nenhuma.</p>
+    <form id="aovivo-form">
+      <label>Código do imóvel (UF-IBGE-HASH)
+        <input id="aovivo-cod" type="text" placeholder="Ex.: SP-3550308-0123456789ABCDEF..." autocomplete="off">
+      </label>
+      <button type="submit">Consultar no oficial</button>
+    </form>
+    <div id="aovivo-resposta" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Projeto de código aberto para o InovaCAR (Desafio 3 — acesso aos dados).
+  Somente dados públicos; nenhum dado pessoal de proprietário é exibido.
+  Sinais de consistência são indicativos de triagem, não julgamento de regularidade ambiental.
+  A situação oficial de cada cadastro é a do órgão estadual no SICAR.</p>
+  <p>API pública para outros sistemas e agentes: <a href="/api/agent">/api/agent</a></p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
